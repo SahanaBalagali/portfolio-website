@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahana Balagali</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Didot', serif;
+            background: #000000;
+            color: white;
+            cursor: default;
+            overflow-x: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        /* Navigation - Fixed */
+        .nav {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            padding: 0 50px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            margin: 0 50px;
+        }
+
+        .nav-item {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+            font-family: 'Didot', serif;
+            padding: 20px;
+        }
+
+        .nav-item:hover {
+            opacity: 0.7;
+        }
+
+        .nav-item.active {
+            text-decoration: underline;
+        }
+
+        /* Sections */
+        .section {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Home Section */
+        .home-section {
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Main Title */
+        .main-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .main-title h1 {
+            color: white;
+            font-size: 120px;
+            font-weight: normal;
+            line-height: 0.9;
+            text-align: center;
+            font-family: 'Didot', serif;
+        }
+
+        /* Draggable Elements */
+        .draggable {
+            position: absolute;
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.1s ease;
+        }
+
+        .draggable:hover {
+            cursor: grab;
+        }
+
+        .draggable:active {
+            cursor: grabbing;
+            z-index: 1000;
+        }
+
+        /* All your existing image styles */
+        .pink-envelope {
+            width: 550px;
+            height: 385px;
+            background-image: url('./images/envelope.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transform: rotate(10deg);
+        }
+
+        .flower {
+            width: 220px;
+            height: 140px;
+            background-image: url('./images/flower.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transform: rotate(-8deg);
+        }
+
+        .flower-two {
+            width: 150px;
+            height: 70px;
+            background-image: url('./images/flower.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transform: rotate(8deg);
+        }
+
+        .palette {
+            width: 720px;
+            height: 480px;
+            background-image: url('./images/palette.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transform: rotate(-15deg);
+        }
+
+        .smiski {
+            width: 300px;
+            height: 300px;
+            background-image: url('./images/smiski.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .ticket {
+            width: 280px;
+            height: 140px;
+            background-image: url('./images/ticket.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transform: rotate(-12deg);
+        }
+
+        .stars {
+            width: 200px;
+            height: 200px;
+            background-image: url('./images/star.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .tamagotchi {
+            width: 150px;
+            height: 325px;
+            background-image: url('./images/tamagotchi.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .digicam {
+            width: 630px;
+            height: 420px;
+            background-image: url('./images/digicam.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transform: rotate(12deg);
+        }
+
+        .pomegranate {
+            width: 500px;
+            height: 300px;
+            background-image: url('./images/pomegranate.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .movie {
+            width: 350px;
+            height: 350px;
+            background-image: url('./images/movie.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* Position classes */
+        .pink-env { top: 180px; left: 1080px; }
+        .digicam-pos { top: 440px; left: 80px; }
+        .paint-palette { top: 610px; left: 1050px; }
+        .smiski-pos { top: 450px; left: 1150px; }
+        .tamagotchi-pos { top: 450px; left: 950px; }
+        .flower-pos { top: 350px; left: 1000px; }
+        .flower-two-pos { top: 430px; left: 350px; }
+        .ticket-pos { top: 420px; left: 520px; }
+        .stars-pos { top: 303px; left: 490px; }
+        .pomegranate-pos { top: 120px; left: 150px;}
+        .movie-pos { top: 400px; left: 1370px; }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 100px 50px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            min-height: 100vh;
+        }
+
+        .left-section {
+            flex: 0 0 300px;
+            padding-right: 50px;
+        }
+
+        .page-title {
+            font-size: 120px;
+            font-weight: normal;
+            line-height: 0.9;
+            margin-bottom: 30px;
+            font-family: 'Didot', serif;
+        }
+
+        .page-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .projects-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px 60px;
+            padding: 20px;
+            max-width: 950px;
+        }
+
+        .project-card {
+            background: #f8f8f8;
+            border-radius: 15px;
+            padding: 20px 20px 60px 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-info {
+            text-align: center;
+        }
+
+        .project-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-family: 'Didot', serif;
+        }
+
+        .project-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .project-tech {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .tech-tag {
+            background: #333;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .project-links {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-link {
+            background: #333;
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            transition: background 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: #555;
+        }
+
+        /* Hobbies Section - Pinterest Style */
+        .hobbies-section {
+            padding: 100px 50px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            min-height: 100vh;
+        }
+
+        .hobbies-grid {
+            flex: 1;
+            columns: 3;
+            column-gap: 30px;
+            padding: 20px;
+            max-width: 1100px;
+        }
+
+        .painting-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            break-inside: avoid;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .painting-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .painting-image {
+            width: 100%;
+            display: block;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .painting-info {
+            padding: 18px;
+            text-align: center;
+        }
+
+        .painting-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: 'Didot', serif;
+        }
+
+        .painting-medium {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 6px;
+        }
+
+        .painting-year {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Small cards */
+        .painting-card.small {
+            height: auto;
+        }
+
+        .painting-card.small .painting-image {
+            height: 280px;
+            object-fit: cover;
+        }
+
+        /* Medium cards */
+        .painting-card.medium {
+            height: auto;
+        }
+
+        .painting-card.medium .painting-image {
+            height: 350px;
+            object-fit: cover;
+        }
+
+        /* Large cards */
+        .painting-card.large {
+            height: auto;
+        }
+
+        .painting-card.large .painting-image {
+            height: 420px;
+            object-fit: cover;
+        }
+
+        /* Extra large cards */
+        .painting-card.xlarge {
+            height: auto;
+        }
+
+        .painting-card.xlarge .painting-image {
+            height: 500px;
+            object-fit: cover;
+        }
+
+        /* Contact Section - New Design */
+        .contact-section {
+            padding: 100px 50px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px 40px;
+            padding: 20px;
+            max-width: 800px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 40px 30px;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: transform 0.6s;
+            transform: rotate(45deg) translate(-100%, -100%);
+        }
+
+        .contact-card:hover::before {
+            transform: rotate(45deg) translate(100%, 100%);
+        }
+
+        .contact-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .contact-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-family: 'Didot', serif;
+        }
+
+        .contact-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+        }
+
+        .contact-detail {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            word-break: break-all;
+        }
+
+        /* Floating decorative elements */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .floating-star {
+            width: 60px;
+            height: 60px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" opacity="0.3"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>') center/contain no-repeat;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-circle {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .floating-heart {
+            font-size: 36px;
+            color: rgba(255, 255, 255, 0.2);
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .floating-paper-plane {
+            width: 50px;
+            height: 50px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" opacity="0.2"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>') center/contain no-repeat;
+            animation: float 9s ease-in-out infinite;
+        }
+
+        /* Positions for floating elements */
+        .star-1 { top: 15%; right: 20%; animation-delay: 0s; }
+        .star-2 { bottom: 25%; left: 15%; animation-delay: 2s; }
+        .circle-1 { top: 35%; right: 10%; animation-delay: 1s; }
+        .circle-2 { bottom: 15%; right: 25%; animation-delay: 3s; }
+        .heart-1 { top: 60%; left: 8%; animation-delay: 1.5s; }
+        .plane-1 { top: 20%; left: 25%; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(2deg); }
+            50% { transform: translateY(-20px) rotate(0deg); }
+            75% { transform: translateY(-10px) rotate(-2deg); }
+        }
+
+        /* Subtle background pattern */
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.02) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.02) 2px, transparent 2px);
+            background-size: 60px 60px;
+            animation: backgroundMove 20s linear infinite;
+        }
+
+        @keyframes backgroundMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 1200px;
+            max-height: 95vh;
+            width: 95%;
+            overflow-y: auto;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: slideUp 0.4s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            line-height: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-header {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 35px;
+            align-items: flex-start;
+        }
+
+        .modal-image {
+            width: 500px;
+            height: 350px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-info {
+            flex: 1;
+        }
+
+        .modal-title {
+            font-size: 42px;
+            font-weight: normal;
+            margin-bottom: 12px;
+            font-family: 'Didot', serif;
+            color: white;
+        }
+
+        .modal-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 25px;
+        }
+
+        .modal-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+        }
+
+        .modal-tech {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .modal-tech-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 22px;
+            font-size: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-features {
+            margin-bottom: 30px;
+        }
+
+        .modal-features h4 {
+            font-size: 24px;
+            margin-bottom: 18px;
+            font-family: 'Didot', serif;
+        }
+
+        .modal-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .modal-features li {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            padding-left: 25px;
+            position: relative;
+            font-size: 16px;
+        }
+
+        .modal-features li:before {
+            content: "•";
+            color: white;
+            position: absolute;
+            left: 0;
+            font-size: 18px;
+        }
+
+        .modal-links {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .modal-link {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 28px;
+            font-size: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .modal-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav {
+                padding: 0 20px;
+                margin: 0 20px;
+            }
+            
+            .nav-item {
+                font-size: 18px;
+                padding: 15px 10px;
+            }
+            
+            .main-title h1 {
+                font-size: 80px;
+            }
+            
+            .draggable {
+                transform: scale(0.8);
+            }
+
+            .projects-section, .hobbies-section, .contact-section {
+                flex-direction: column;
+                padding: 80px 20px;
+            }
+            
+            .left-section {
+                flex: none;
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            
+            .page-title {
+                font-size: 80px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .hobbies-grid {
+                columns: 2;
+                column-gap: 15px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .contact-card {
+                padding: 30px 25px;
+            }
+
+            .floating-element {
+                opacity: 0.3;
+                transform: scale(0.7);
+            }
+
+            .modal-content {
+                padding: 30px;
+                max-width: 95%;
+                width: 95%;
+            }
+
+            .modal-header {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .modal-image {
+                width: 100%;
+                height: 250px;
+            }
+
+            .modal-title {
+                font-size: 32px;
+            }
+
+            .modal-subtitle {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Fixed Navigation -->
+        <nav class="nav">
+            <div class="nav-item active" data-section="home">HOME</div>
+            <div class="nav-item" data-section="projects">PROJECTS</div>
+            <div class="nav-item" data-section="hobbies">HOBBIES</div>
+            <div class="nav-item" data-section="contact">CONTACT</div>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="section home-section">
+            <!-- Main Title -->
+            <div class="main-title">
+                <h1>Sahana<br>Balagali</h1>
+            </div>
+
+            <!-- Your Actual Images -->
+            <div class="draggable pink-envelope pink-env"></div>
+            <div class="draggable flower flower-pos"></div>
+            <div class="draggable flower flower-two-pos"></div>
+            <div class="draggable digicam digicam-pos"></div>
+            <div class="draggable palette paint-palette"></div>
+            <div class="draggable smiski smiski-pos"></div>
+            <div class="draggable ticket ticket-pos"></div>
+            <div class="draggable stars stars-pos"></div>
+            <div class="draggable pomegranate pomegranate-pos"></div>
+            <div class="draggable movie movie-pos"></div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section projects-section">
+            <div class="left-section">
+                <h1 class="page-title">Projects</h1>
+                <p class="page-description">
+                    A collection of my recent work showcasing web development, design, and creative coding projects. Each project represents a unique challenge and learning experience.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card" data-project="smiski">
+                    <div class="project-image">
+                        <img src="./images/smiskitracker.png" alt="Smiski Tracker Screenshot">
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Smiski Tracker</h3>
+                        <p class="project-subtitle">Collection Management App</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Live Site</a>
+                        <a href="#" class="project-link">GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card" data-project="spotify">
+                    <div class="project-image">
+                        <img src="./images/spotifyplayer.png" alt="Spotify Mini Player Screenshot">
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Spotify Mini Player</h3>
+                        <p class="project-subtitle">Compact Music Interface</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Vue.js</span>
+                            <span class="tech-tag">Spotify API</span>
+                            <span class="tech-tag">CSS3</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Live Site</a>
+                        <a href="#" class="project-link">GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card" data-project="git">
+                    <div class="project-image">
+                        <img src="./images/git2.png" alt="Git Contributions Screenshot">
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Git Contributions</h3>
+                        <p class="project-subtitle">Developer Activity Tracker</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">D3.js</span>
+                            <span class="tech-tag">GitHub API</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Live Site</a>
+                        <a href="#" class="project-link">GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card" data-project="unilever">
+                    <div class="project-image">
+                        <img src="./images/warehouse.png" alt="Dark Warehouse Screenshot">
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Dark Warehouse Automation</h3>
+                        <p class="project-subtitle">Automated Inventory System</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Live Site</a>
+                        <a href="#" class="project-link">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies Section -->
+        <section id="hobbies" class="section hobbies-section">
+            <div class="left-section">
+                <h1 class="page-title">Hobbies</h1>
+                <p class="page-description">
+                    A collection of my artwork and paintings, exploring different mediums and techniques over the years.
+                </p>
+            </div>
+
+            <div class="hobbies-grid">
+                <div class="painting-card small">
+                    <img src="./images/girl.png" alt="Abstract Watercolor" class="painting-image">
+                    <div class="painting-info">
+                        <div class="painting-medium">Acrylic on canvas</div>
+                    </div>
+                </div>
+
+                <div class="painting-card large">
+                    <img src="./images/kris.png" alt="Portrait Study" class="painting-image">
+                    <div class="painting-info">
+                        <div class="painting-medium">Acrylic on canvas</div>
+                    </div>
+                </div>
+
+                <div class="painting-card xlarge">
+                    <img src="./images/pot.png" alt="Still Life" class="painting-image">
+                    <div class="painting-info">
+                        <div class="painting-medium">Acrylic on canvas</div>
+                    </div>
+                </div>
+
+                <div class="painting-card small">
+                    <img src="./images/des.png" alt="Urban Sketch" class="painting-image">
+                    <div class="painting-info">
+                        <div class="painting-medium">Acrylic on canvas</div>
+                    </div>
+                </div>
+
+                <div class="painting-card medium">
+                    <img src="./images/yell.png" alt="Floral Study" class="painting-image">
+                    <div class="painting-info">
+                        <div class="painting-medium">Acrylic on canvas</div>
+                    </div>
+                </div>
+
+                <div class="painting-card large">
+                    <img src="./images/web.png" alt="Abstract Composition" class="painting-image">
+                    <div class="painting-info">
+                        <div class="painting-medium">Acrylic on canvas</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="left-section">
+                <h1 class="page-title">Contact</h1>
+                <p class="page-description">
+                    Let's create something beautiful together. I'm always excited to discuss new projects, collaborations, or just chat about design and technology.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <a href="mailto:sahana@example.com" class="contact-card">
+                    <span class="contact-icon">📧</span>
+                    <h3 class="contact-title">Email</h3>
+                    <p class="contact-subtitle">Drop me a line</p>
+                    <p class="contact-detail">sahana@example.com</p>
+                </a>
+
+                <a href="https://linkedin.com/in/sahana" class="contact-card">
+                    <span class="contact-icon">💼</span>
+                    <h3 class="contact-title">LinkedIn</h3>
+                    <p class="contact-subtitle">Let's connect professionally</p>
+                    <p class="contact-detail">linkedin.com/in/sahana</p>
+                </a>
+
+                <a href="https://github.com/sahana" class="contact-card">
+                    <span class="contact-icon">🐙</span>
+                    <h3 class="contact-title">GitHub</h3>
+                    <p class="contact-subtitle">Check out my code</p>
+                    <p class="contact-detail">github.com/sahana</p>
+                </a>
+
+                <a href="https://twitter.com/sahana" class="contact-card">
+                    <span class="contact-icon">🐦</span>
+                    <h3 class="contact-title">Twitter</h3>
+                    <p class="contact-subtitle">Follow my thoughts</p>
+                    <p class="contact-detail">@sahana</p>
+                </a>
+            </div>
+
+            <!-- Floating decorative elements -->
+            <div class="floating-element floating-star star-1"></div>
+            <div class="floating-element floating-star star-2"></div>
+            <div class="floating-element floating-circle circle-1"></div>
+            <div class="floating-element floating-circle circle-2"></div>
+            <div class="floating-element floating-heart heart-1">♡</div>
+            <div class="floating-element floating-paper-plane plane-1"></div>
+        </section>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-header">
+                <div class="modal-image">
+                    <img id="modalProjectImage" src="" alt="Project Screenshot">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalProjectTitle" class="modal-title">Project Title</h2>
+                    <p id="modalProjectSubtitle" class="modal-subtitle">Project Subtitle</p>
+                    <div id="modalProjectTech" class="modal-tech">
+                        <!-- Tech tags will be inserted here -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-description">
+                <p id="modalProjectDescription">Project description will appear here...</p>
+            </div>
+            <div class="modal-features">
+                <h4>Key Features</h4>
+                <ul id="modalProjectFeatures">
+                    <!-- Features will be inserted here -->
+                </ul>
+            </div>
+            <div class="modal-links">
+                <a id="modalLiveLink" href="#" class="modal-link">Live Demo</a>
+                <a id="modalGithubLink" href="#" class="modal-link">View Code</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Project data for modal
+        const projectData = {
+            smiski: {
+                title: "Smiski Tracker",
+                subtitle: "Collection Management App",
+                image: "./images/smiskitracker.png",
+                description: "A comprehensive collection management application designed for Smiski enthusiasts. Track your collection, discover new releases, and connect with other collectors.",
+                technologies: ["React", "Node.js", "MongoDB", "Express.js", "JWT Auth"],
+                features: [
+                    "Real-time collection tracking and inventory management",
+                    "Wishlist and want-list functionality with notifications",
+                    "Community marketplace for buying/selling/trading",
+                    "Release calendar with new Smiski announcements"
+                ],
+                liveLink: "#",
+                githubLink: "#"
+            },
+            spotify: {
+                title: "Spotify Mini Player",
+                subtitle: "Compact Music Interface",
+                image: "images/spotifyplayer.png",
+                description: "A sleek, minimalist music player that integrates with Spotify's API. Features a compact design perfect for desktop widgets.",
+                technologies: ["Vue.js", "Spotify Web API", "CSS3", "Webpack", "OAuth 2.0"],
+                features: [
+                    "Seamless Spotify integration with OAuth authentication",
+                    "Real-time playback control and track information",
+                    "Compact widget design optimized for desktop use",
+                    "Album artwork display with smooth transitions"
+                ],
+                liveLink: "#",
+                githubLink: "#"
+            },
+            git: {
+                title: "Git Contributions",
+                subtitle: "Developer Activity Tracker", 
+                image: "./images/git2.png",
+                description: "An interactive visualization tool that transforms GitHub contribution data into beautiful, insightful charts and analytics.",
+                technologies: ["JavaScript", "D3.js", "GitHub API", "Canvas", "Chart.js"],
+                features: [
+                    "Interactive heatmap visualization of GitHub contributions",
+                    "Multi-repository analysis and comparison tools",
+                    "Customizable time range filtering and date selection",
+                    "Export functionality for presentations and reports"
+                ],
+                liveLink: "#",
+                githubLink: "#"
+            },
+            unilever: {
+                title: "Unilever Dark Warehouse",
+                subtitle: "Automated Inventory System",
+                image: "./images/warehouse.png", 
+                description: "An enterprise-grade automated inventory management system for Unilever's dark warehouse operations with ERP integration.",
+                technologies: ["Python", "Flask", "PostgreSQL", "Redis", "Docker"],
+                features: [
+                    "Real-time inventory tracking with RFID integration",
+                    "Automated storage optimization and space allocation", 
+                    "Predictive analytics for demand forecasting",
+                    "Integration with existing ERP and supply chain systems"
+                ],
+                liveLink: "#",
+                githubLink: "#"
+            }
+        };
+
+        // Smooth scroll navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all nav items
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                // Add active class to clicked item
+                item.classList.add('active');
+                
+                const sectionId = item.getAttribute('data-section');
+                const section = document.getElementById(sectionId);
+                
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['home', 'projects', 'hobbies', 'contact'];
+            let currentSection = 'home';
+            
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 100 && rect.bottom > 100) {
+                        currentSection = sectionId;
+                    }
+                }
+            });
+            
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(nav => {
+                nav.classList.remove('active');
+                if (nav.getAttribute('data-section') === currentSection) {
+                    nav.classList.add('active');
+                }
+            });
+        });
+
+        // Draggable functionality with boundary constraints
+        let isDragging = false;
+        let currentElement = null;
+        let elementOffsetX, elementOffsetY;
+
+        document.querySelectorAll('.draggable').forEach(element => {
+            element.addEventListener('mousedown', startDrag);
+            element.addEventListener('touchstart', startDrag);
+        });
+
+        function startDrag(e) {
+            e.preventDefault();
+            isDragging = true;
+            currentElement = e.target;
+            
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            
+            const rect = currentElement.getBoundingClientRect();
+            elementOffsetX = clientX - rect.left;
+            elementOffsetY = clientY - rect.top;
+            
+            currentElement.style.zIndex = 1000;
+            currentElement.style.transition = 'none';
+            
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', stopDrag);
+            document.addEventListener('touchmove', drag);
+            document.addEventListener('touchend', stopDrag);
+        }
+
+        function drag(e) {
+            if (!isDragging || !currentElement) return;
+            
+            e.preventDefault();
+            
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            
+            let newX = clientX - elementOffsetX;
+            let newY = clientY - elementOffsetY;
+            
+            // Keep elements within viewport bounds to prevent horizontal scroll
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const rect = currentElement.getBoundingClientRect();
+            
+            newX = Math.max(0, Math.min(newX, vw - rect.width));
+            newY = Math.max(0, Math.min(newY, vh - rect.height));
+            
+            currentElement.style.left = newX + 'px';
+            currentElement.style.top = newY + 'px';
+            currentElement.style.position = 'absolute';
+        }
+
+        function stopDrag() {
+            if (currentElement) {
+                currentElement.style.transition = 'transform 0.1s ease';
+                currentElement.style.zIndex = 'auto';
+            }
+            
+            isDragging = false;
+            currentElement = null;
+            
+            document.removeEventListener('mousemove', drag);
+            document.removeEventListener('mouseup', stopDrag);
+            document.removeEventListener('touchmove', drag);
+            document.removeEventListener('touchend', stopDrag);
+        }
+
+        document.addEventListener('selectstart', (e) => {
+            if (isDragging) {
+                e.preventDefault();
+            }
+        });
+
+        // Modal functionality
+        function openModal(projectKey) {
+            const modal = document.getElementById('projectModal');
+            const project = projectData[projectKey];
+            
+            if (!project || !modal) return;
+
+            const titleEl = document.getElementById('modalProjectTitle');
+            const subtitleEl = document.getElementById('modalProjectSubtitle');
+            const imageEl = document.getElementById('modalProjectImage');
+            const descEl = document.getElementById('modalProjectDescription');
+            const liveLinkEl = document.getElementById('modalLiveLink');
+            const githubLinkEl = document.getElementById('modalGithubLink');
+
+            if (titleEl) titleEl.textContent = project.title;
+            if (subtitleEl) subtitleEl.textContent = project.subtitle;
+            if (imageEl) imageEl.src = project.image;
+            if (descEl) descEl.textContent = project.description;
+            if (liveLinkEl) liveLinkEl.href = project.liveLink;
+            if (githubLinkEl) githubLinkEl.href = project.githubLink;
+
+            const techContainer = document.getElementById('modalProjectTech');
+            if (techContainer) {
+                techContainer.innerHTML = '';
+                project.technologies.forEach(tech => {
+                    const techTag = document.createElement('span');
+                    techTag.className = 'modal-tech-tag';
+                    techTag.textContent = tech;
+                    techContainer.appendChild(techTag);
+                });
+            }
+
+            const featuresContainer = document.getElementById('modalProjectFeatures');
+            if (featuresContainer) {
+                featuresContainer.innerHTML = '';
+                project.features.forEach(feature => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = feature;
+                    featuresContainer.appendChild(listItem);
+                });
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Project card click handlers
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.classList.contains('project-link')) {
+                    e.stopPropagation();
+                    return;
+                }
+                
+                const projectKey = card.getAttribute('data-project');
+                openModal(projectKey);
+            });
+        });
+
+        // Close modal event listeners
+        const modalClose = document.querySelector('.modal-close');
+        if (modalClose) {
+            modalClose.addEventListener('click', closeModal);
+        }
+
+        const modal = document.getElementById('projectModal');
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
